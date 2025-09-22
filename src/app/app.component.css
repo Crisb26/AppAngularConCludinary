@@ -1,0 +1,46 @@
+.contenedor-principal {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.menu-navegacion {
+  background: #2c3e50;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.logo h2 {
+  color: white;
+  margin: 0;
+}
+
+.lista-menu {
+  list-style: none;
+  display: flex;
+  gap: 2rem;
+  margin: 0;
+}
+
+.lista-menu a {
+  color: white;
+  text-decoration: none;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+}
+
+.lista-menu a:hover,
+.lista-menu a.activo {
+  background: #3498db;
+  transform: translateY(-2px);
+}
+
+.contenido-principal {
+  flex: 1;
+  padding: 2rem;
+  background: #f8f9fa;
+}

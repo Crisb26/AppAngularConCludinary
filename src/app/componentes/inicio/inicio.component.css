@@ -1,0 +1,49 @@
+.contenedor-inicio {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.tarjeta-bienvenida {
+  margin-bottom: 3rem;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.titulo-principal {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.mensaje {
+  font-size: 1.2rem;
+  opacity: 0.9;
+}
+
+.seccion-caracteristicas h2 {
+  text-align: center;
+  margin-bottom: 2rem;
+  color: #2c3e50;
+}
+
+.grid-caracteristicas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+}
+
+.caracteristica {
+  background: white;
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+
+.caracteristica:hover {
+  transform: translateY(-5px);
+}
+
+.caracteristica h3 {
+  color: #3498db;
+  margin-bottom: 1rem;
+}

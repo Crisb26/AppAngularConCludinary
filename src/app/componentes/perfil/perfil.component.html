@@ -1,0 +1,66 @@
+<div class="contenedor-perfil">
+  <h1 class="titulo-seccion">{{tituloSeccion}}</h1>
+
+  <div class="tarjeta-perfil">
+    <div class="encabezado-perfil">
+      <div class="avatar-usuario">
+        <img [src]="usuarioPerfil.avatar" [alt]="usuarioPerfil.nombre" />
+      </div>
+
+      <div class="info-basica">
+        <h2 class="nombre-usuario">{{usuarioPerfil.nombre}}</h2>
+        <div class="estado-usuario" [ngStyle]="obtenerEstilosEstado(usuarioPerfil.activo)">
+          {{usuarioPerfil.activo ? 'Activo' : 'Inactivo'}}
+        </div>
+        <div class="nivel-usuario" [ngClass]="obtenerClaseNivel(usuarioPerfil.nivel)">
+          Nivel: {{usuarioPerfil.nivel}}
+        </div>
+      </div>
+
+      <div class="acciones-perfil">
+        <button class="boton-editar" (click)="alternarModoEdicion()" *ngIf="!modoEdicion">
+          Editar Perfil
+        </button>
+        <div class="botones-edicion" *ngIf="modoEdicion">
+          <button class="boton-guardar" (click)="guardarCambios()">Guardar</button>
+          <button class="boton-cancelar" (click)="alternarModoEdicion()">Cancelar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="contenido-perfil">
+      <div class="seccion-datos">
+        <h3>Informacion Personal</h3>
+        <div class="campo-perfil">
+          <label>Email:</label>
+          <span>{{usuarioPerfil.email}}</span>
+        </div>
+        <div class="campo-perfil">
+          <label>Teléfono:</label>
+          <span>{{usuarioPerfil.telefono}}</span>
+        </div>
+        <div class="campo-perfil">
+          <label>Fecha de Registro:</label>
+          <span>{{usuarioPerfil.fechaRegistro | date:'dd/MM/yyyy'}}</span>
+        </div>
+      </div>
+
+      <div class="seccion-estadisticas">
+        <h3>Estadisticas</h3>
+        <div class="estadistica">
+          <span class="numero">{{usuarioPerfil.cursosCompletados}}</span>
+          <span class="etiqueta">Cursos Completados</span>
+        </div>
+      </div>
+
+      <div class="seccion-intereses">
+        <h3>Areas de Interes</h3>
+        <div class="lista-intereses">
+          <span *ngFor="let interes of usuarioPerfil.intereses" class="etiqueta-interes">
+            {{interes}}
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

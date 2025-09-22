@@ -1,0 +1,46 @@
+.contenedor-servicios{ padding:12px 0 36px; }
+
+.grid-servicios{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:var(--gap);
+}
+
+.tarjeta-servicio{
+  background:var(--card);
+  border-radius:12px;
+  box-shadow:var(--shadow);
+  overflow:hidden;
+  display:flex;
+  gap:12px;
+  padding:12px;
+  align-items:flex-start;
+}
+
+.imagen-servicio{ width:40%; min-width:160px; border-radius:8px; overflow:hidden; background:#f8fafc }
+.imagen-servicio img{ width:100%; height:100%; object-fit:cover; display:block; }
+
+.estado-servicio{
+  position:relative;
+  margin-top:8px;
+  display:inline-block;
+  padding:6px 10px;
+  border-radius:999px;
+  font-weight:700;
+  color:#fff;
+  background:var(--success);
+  font-size:.8rem;
+}
+
+.contenido-servicio{ flex:1; padding:6px 8px; display:flex; flex-direction:column; gap:8px; }
+.nombre-servicio{ margin:0; font-size:1.05rem; }
+.descripcion-servicio{ margin:0; color:var(--muted) }
+
+.caracteristicas-servicio ul{ margin:6px 0 0 18px; color:var(--muted) }
+button[disabled]{ opacity:.6; cursor:not-allowed; }
+button.boton-contratar{ padding:10px 12px; border-radius:8px; background:var(--accent); color:#fff }
+button.boton-no-disponible{ background:#9aa4b2; color:#fff }
+
+/* responsive */
+@media (max-width:900px){ .grid-servicios{ grid-template-columns:1fr; } .imagen-servicio{ width:35%; } }
+@media (max-width:640px){ .tarjeta-servicio{ flex-direction:column; } .imagen-servicio{ width:100%; height:180px; } }

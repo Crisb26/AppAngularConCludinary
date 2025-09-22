@@ -1,0 +1,24 @@
+<div class="contenedor-cursos">
+  <h1 class="titulo-seccion">{{tituloSeccion}}</h1>
+
+  <div class="grid-cursos">
+    <div *ngFor="let curso of listaCursos; index as i"
+         [ngClass]="obtenerClaseTarjeta(i)" class="card">
+      <div class="imagen-curso">
+        <img [src]="curso.imagen" [alt]="curso.nombre" />
+      </div>
+      <div class="contenido-curso">
+        <h3 class="nombre-curso">{{curso.nombre}}</h3>
+        <p class="descripcion-curso">{{curso.descripcion}}</p>
+        <div class="detalles-curso">
+          <span class="duracion">{{curso.duracion}}</span>
+          <span class="precio">${{curso.precio}}</span>
+        </div>
+        <button class="boton-inscribir"
+                [ngStyle]="{'background-color': i === 0 ? '#e74c3c' : '#3498db'}">
+          Inscribirse
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

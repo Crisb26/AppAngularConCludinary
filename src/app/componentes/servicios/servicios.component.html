@@ -1,0 +1,33 @@
+<div class="contenedor-servicios">
+  <h1 class="titulo-seccion">{{tituloSeccion}}</h1>
+
+  <div class="grid-servicios">
+    <div *ngFor="let servicio of listaServicios; index as i" class="tarjeta-servicio">
+      <div class="imagen-servicio">
+        <img [src]="servicio.imagen" [alt]="servicio.nombre" />
+        <div class="estado-servicio" [ngStyle]="obtenerEstadoServicio(servicio.disponible)">
+          {{servicio.disponible ? 'Disponible' : 'Próximamente'}}
+        </div>
+      </div>
+
+      <div class="contenido-servicio">
+        <h3 class="nombre-servicio">{{servicio.nombre}}</h3>
+        <p class="descripcion-servicio">{{servicio.descripcion}}</p>
+
+        <div class="caracteristicas-servicio">
+          <h4>Características:</h4>
+          <ul>
+            <li *ngFor="let caracteristica of servicio.caracteristicas">
+              {{caracteristica}}
+            </li>
+          </ul>
+        </div>
+
+        <button [ngClass]="obtenerClaseBoton(servicio.disponible)"
+                [disabled]="!servicio.disponible">
+          {{servicio.disponible ? 'Contratar Servicio' : 'Notificarme'}}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

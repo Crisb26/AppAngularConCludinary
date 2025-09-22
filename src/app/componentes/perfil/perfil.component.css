@@ -1,0 +1,33 @@
+.contenedor-perfil{ padding:12px 0 36px; }
+.tarjeta-perfil{
+  max-width:900px;
+  background:var(--card);
+  border-radius:12px;
+  box-shadow:var(--shadow);
+  padding:18px;
+  margin:0 auto;
+}
+
+.encabezado-perfil{ display:flex; gap:18px; align-items:center; margin-bottom:10px; }
+.avatar-usuario{ width:120px; height:120px; border-radius:999px; overflow:hidden; flex:0 0 120px; border:4px solid #fff; box-shadow:0 6px 18px rgba(2,6,23,0.06); }
+.avatar-usuario img{ width:100%; height:100%; object-fit:cover; display:block; }
+
+.info-basica{ flex:1; }
+.nombre-usuario{ margin:0; font-size:1.3rem; }
+.estado-usuario{ display:inline-block; margin-top:6px; font-weight:700; padding:6px 12px; border-radius:20px; font-size:.9rem; color:#064e3b; background:#ecfdf5; }
+
+.nivel-usuario{ margin-top:8px; font-weight:700; color:var(--muted); display:inline-block; padding:6px 10px; border-radius:8px; background:#f3f4f6; }
+
+.acciones-perfil{ display:flex; gap:8px; align-items:center; }
+.boton-editar, .boton-guardar, .boton-cancelar{ padding:8px 12px; border-radius:8px; background:var(--accent); color:#fff }
+.boton-cancelar{ background:#9aa4b2 }
+
+.contenido-perfil{ display:flex; gap:24px; margin-top:12px; flex-wrap:wrap; }
+.seccion-datos, .seccion-estadisticas, .seccion-intereses{ background:transparent; flex:1 1 240px; }
+
+.campo-perfil{ display:flex; gap:8px; align-items:center; color:var(--muted); margin:6px 0 }
+.campo-perfil label{ width:120px; color:#0f172a; font-weight:700 }
+
+.lista-intereses .etiqueta-interes{ display:inline-block; background:#eef2ff; color:#1e293b; padding:6px 10px; margin:4px; border-radius:999px; font-weight:700 }
+
+@media (max-width:720px){ .encabezado-perfil{ flex-direction:column; align-items:flex-start } .avatar-usuario{ width:96px; height:96px } .contenido-perfil{ flex-direction:column } }

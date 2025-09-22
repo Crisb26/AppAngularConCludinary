@@ -1,0 +1,24 @@
+<div class="contenedor-inicio">
+  <div class="tarjeta-bienvenida" [appDirectivaEstilo]="estilosPersonalizados">
+    <h1 [appDirectivaClase]="'titulo-principal'">{{tituloSeccion}}</h1>
+    <p class="mensaje" *appDirectivaSi="mostrarContenido">{{mensajeBienvenida}}</p>
+  </div>
+  
+  <div class="seccion-caracteristicas">
+    <h2>¿Por qué elegirnos?</h2>
+    <div class="grid-caracteristicas">
+      <div class="caracteristica">
+        <h3>Calidad</h3>
+        <p>Contenido de alta calidad creado por expertos</p>
+      </div>
+      <div class="caracteristica">
+        <h3>Flexibilidad</h3>
+        <p>Aprende a tu propio ritmo, cuando y donde quieras</p>
+      </div>
+      <div class="caracteristica">
+        <h3>Soporte</h3>
+        <p>Acompañamiento personalizado durante todo el proceso</p>
+      </div>
+    </div>
+  </div>
+</div>

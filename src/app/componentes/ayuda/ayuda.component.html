@@ -1,0 +1,57 @@
+<div class="contenedor-ayuda">
+  <h1 class="titulo-seccion">{{tituloSeccion}}</h1>
+  
+  <div class="filtros-categoria">
+    <h3>Filtrar por categoría:</h3>
+    <div class="botones-categoria">
+      <button *appDirectivaParaDe="categoriasFiltro; let categoria = $implicit"
+              [appDirectivaClase]="obtenerClaseBotonCategoria(categoria)"
+              (click)="cambiarCategoria(categoria)">
+        {{categoria}}
+      </button>
+    </div>
+  </div>
+  
+  <div class="lista-preguntas">
+    <div *appDirectivaParaDe="preguntasFiltradas; let pregunta = $implicit"
+         class="item-pregunta">
+      
+      <div class="encabezado-pregunta" (click)="alternarPregunta(pregunta)">
+        <h4 class="texto-pregunta">{{pregunta.pregunta}}</h4>
+        <div class="indicador-categoria">{{pregunta.categoria}}</div>
+        <div class="icono-expandir" 
+             [appDirectivaClase]="{'expandido': pregunta.expandida}">
+          ▼
+        </div>
+      </div>
+      
+      <div class="respuesta-pregunta" 
+           [appDirectivaEstilo]="obtenerEstilosPregunta(pregunta.expandida)"
+           *appDirectivaSi="pregunta.expandida">
+        <p>{{pregunta.respuesta}}</p>
+      </div>
+    </div>
+  </div>
+  
+  <div class="seccion-contacto">
+    <h3>¿No encontraste lo que buscabas?</h3>
+    <p>Nuestro equipo de soporte está aquí para ayudarte.</p>
+    <div class="opciones-contacto">
+      <div class="opcion-contacto">
+        <h4>Chat en Vivo</h4>
+        <p>Disponible 24/7</p>
+        <button class="boton-contacto">Iniciar Chat</button>
+      </div>
+      <div class="opcion-contacto">
+        <h4>Email</h4>
+        <p><a href="mailto:soporte%40miplataforma.com">soporte&#64;miplataforma.com</a></p>
+        <button class="boton-contacto">Enviar Email</button>
+      </div>
+      <div class="opcion-contacto">
+        <h4>Teléfono</h4>
+        <p>+57 1 234 5678</p>
+        <button class="boton-contacto">Llamar</button>
+      </div>
+    </div>
+  </div>
+</div>
